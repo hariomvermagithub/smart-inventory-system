@@ -1,0 +1,43 @@
+# === Java / Spring Boot ===
+stockflow-backend/target/
+*.class
+*.jar
+*.war
+*.log
+hs_err_pid*
+
+# === Maven ===
+.mvn/wrapper/maven-wrapper.jar
+
+# === Node.js / React Frontend ===
+stockflow-frontend/node_modules/
+stockflow-frontend/build/
+stockflow-frontend/dist/
+
+# === Python / AI ===
+stockflow-ai/venv/
+stockflow-ai/__pycache__/
+*.pyc
+*.pyo
+
+# === IDE ===
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Environment ===
+.env
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+
+# === Agents ===
+.agents/

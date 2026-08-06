@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: stockflow-postgres
+    environment:
+      POSTGRES_DB: stockflow_db
+      POSTGRES_USER: stockflow_admin
+      POSTGRES_PASSWORD: stockflow_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: stockflow-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: stockflow-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: stockflow_user
+      RABBITMQ_DEFAULT_PASS: stockflow_password
+    ports:
+      - "5672:5672"
+      - "15672:15672" # Management UI
+    restart: unless-stopped
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: stockflow-mailhog
+    ports:
+      - "1025:1025" # SMTP server
+      - "8025:8025" # Web UI
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

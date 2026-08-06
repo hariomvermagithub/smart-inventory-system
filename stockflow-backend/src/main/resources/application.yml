@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: stockflow-backend
+  profiles:
+    active: dev
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+      fail-on-empty-beans: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.stockflowai: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}"
+
+stockflow:
+  jwt:
+    secret: 9a2f6ca281854f9a941bc4d9760ef16ef0a48b3c907b8b4a2f8c5b96791e847c
+    expiration-ms: 86400000 # 24 Hours
+    refresh-expiration-ms: 604800000 # 7 Days
+  app:
+    otp-expiration-minutes: 5
+    company-name: StockFlow AI Retailers Ltd.
+    company-address: "Suite 404, Cyber Heights, Tech Corridor"
+    company-gstin: "29AAAAA1111A1Z1"
